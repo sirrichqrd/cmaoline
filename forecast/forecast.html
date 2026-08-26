@@ -45,9 +45,11 @@
   --bg-darker: #050505;
   --bg-card: #141414;
   --bg-card-hover: #1a1a1a;
-  --fg: #f5f55f5;
+
+  --fg: #f5f5f5;
   --fg-dim: #c0c0c0;
-  --muted: #6a6a6a;
+  --muted: #9a9a9a;
+
   --border: #1f1f1f;
   --border-light: #2a2a2a;
   --overlay-soft: rgba(10,10,10,0.55);
@@ -525,6 +527,48 @@ body {
 @media (max-width: 768px) {
   .modal-panel { max-height: 95vh; }
 }
+
+/* =========================================================
+   DARK/LIGHT MODE TEXT VISIBILITY FIX
+   ========================================================= */
+
+/* DARK MODE */
+[data-theme="dark"] {
+  --fg: #f5f5f5;
+  --fg-dim: #c0c0c0;
+  --muted: #9a9a9a;
+}
+
+/* LIGHT MODE */
+[data-theme="light"] {
+  --fg: #1a1a1a;
+  --fg-dim: #4a4a4a;
+  --muted: #707070;
+}
+
+/* Anything that was accidentally hard-coded black */
+[data-theme="dark"] .text-black {
+  color: #ffffff !important;
+}
+
+/* Your manually styled black text */
+[data-theme="dark"] [style*="color: #000"],
+[data-theme="dark"] [style*="color:#000"],
+[data-theme="dark"] [style*="color: black"],
+[data-theme="dark"] [style*="color:black"] {
+  color: #ffffff !important;
+}
+
+/* Keep text on orange buttons/badges dark because orange + black
+   has better contrast than orange + white */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-primary *,
+[data-theme="dark"] .pill.active,
+[data-theme="dark"] .pill.active *,
+[data-theme="dark"] .journey-current,
+[data-theme="dark"] .journey-current * {
+  color: #000000 !important;
+}
 </style>
 </head>
 <body>
@@ -564,10 +608,10 @@ body {
 <!-- ============ HERO ============ -->
 <section class="relative min-h-screen w-full overflow-hidden flex items-end" id="hero">
   <div class="absolute inset-0" id="reelContainer">
-    <div class="reel-frame active"><img src="assets/images/kid-seating.jpg" alt=""></div>
-    <div class="reel-frame"><img src="assets/images/forecast-03.jpg" alt=""></div>
-    <div class="reel-frame"><img src="assets/images/forecast-01.jpg alt=""></div>
-    <div class="reel-frame"><img src="assets/images/forecast-02.jpg" alt=""></div>
+    <div class="reel-frame active"><img src="images/forecast-03.jpg" alt=""></div>
+    <div class="reel-frame"><img src="images/forecast-01.jpg" alt=""></div>
+    <div class="reel-frame"><img src="images/forecast-02.jpg" alt=""></div>
+    <div class="reel-frame"><img src="images/forecast-04.jpg" alt=""></div>
   </div>
   <div class="hero-overlay"></div>
 
